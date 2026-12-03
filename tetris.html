@@ -56,12 +56,14 @@ body.gm-lock{overflow:hidden}
 @media(pointer:coarse),(max-width:699px){.gm-pad{display:grid}}
 @media(max-width:699px){
   .gm-body{flex-direction:column-reverse;align-items:center;gap:14px}
-  .gm-side{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start}
-  .gm-stat b{font-size:22px}
+  .gm-side{width:100%;display:flex;flex-direction:row;justify-content:space-between;gap:8px;align-items:stretch} /* equal gaps between the labels */
+  .gm-stat{display:flex;flex-direction:column;width:fit-content}
+  .gm-stat b{font-size:22px;flex:1;display:flex;align-items:center;justify-content:center;margin-top:8px} /* fills the same height as the next-piece preview, number centred on it */
   .gm-keys,.gm-stat.best{display:none}
   .gm-head .wm{width:120px}
+  .gm-ov .fc{width:56px;height:32px}
 }
-.gx{width:44px;height:44px;padding:0;display:grid;place-items:center}.gx:hover,.gx:focus-visible{transform:rotate(14deg)}.gx{transition:transform .2s ease-out}
+.gx{width:32px;height:32px;padding:0;display:grid;place-items:center}.gx svg{width:14px;height:14px}.gx:hover,.gx:focus-visible{transform:rotate(14deg)}.gx{transition:transform .2s ease-out}
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style></head>
 <body>
@@ -113,8 +115,8 @@ body.gm-lock{overflow:hidden}
   </ul>
   <div class="gm-pad">
     <button type="button" data-a="left" aria-label="Balra" style="--c:var(--blue)"><svg class="ga l" aria-hidden="true"><use href="#garr"/></svg></button>
-    <button type="button" data-a="down" aria-label="Gyorsít" style="--c:var(--blue)"><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></button>
     <button type="button" data-a="right" aria-label="Jobbra" style="--c:var(--blue)"><svg class="ga" aria-hidden="true"><use href="#garr"/></svg></button>
+    <button type="button" data-a="down" aria-label="Gyorsít" style="--c:var(--blue)"><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></button>
     <button type="button" data-a="rot" aria-label="Forgat" style="--c:var(--green)"><svg class="gr" aria-hidden="true"><use href="#grot"/></svg></button>
     <button type="button" data-a="drop" aria-label="Leejt" style="--c:var(--orange)" class="dd"><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></button>
   </div>
