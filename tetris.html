@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>klappol tetris</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070707">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- the tetris game copied from klappol_website_v2/index.html as it is -->
+<style>
+html,body{margin:0;background:#070707}svg{display:block;width:100%;height:auto}
+.cursor{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+:root{--blue:#7f94c3;--orange:#f24f26;--green:#9cc66c;--black:#070707;--wg:var(--green);--wo:var(--orange);--wb:var(--blue);--font:Helvetica,"Helvetica Neue",Arial,sans-serif}
+.gm{font-family:var(--font);font-size:18px;line-height:1.55}:where(.gm *){box-sizing:border-box;margin:0;padding:0}
+svg.i{display:block;fill:currentColor}
+.wm{--wg:var(--green);--wo:var(--orange);--wb:var(--blue)}
+.tape{display:inline-block;position:relative;font-weight:700;color:#000;background:var(--t,#fff)}
+.tape.z{padding-inline:calc(var(--zd,12px) + 12px)}
+#floppy{cursor:pointer;outline:0;transform-box:fill-box;transform-origin:50% 50%}
+#floppy:hover,#floppy:focus-visible{animation:shake .5s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-3px,1px) rotate(-6deg)}30%{transform:translate(3px,-1px) rotate(5deg)}45%{transform:translate(-2px,1px) rotate(-4deg)}60%{transform:translate(2px,0) rotate(3deg)}75%{transform:translate(-1px,0) rotate(-2deg)}90%{transform:translate(1px,0) rotate(1deg)}}
+/* ---------- easter egg: floppy trigger + tetris ---------- */
+body.gm-lock{overflow:hidden}
+.gm{padding:0;border:4px solid var(--blue);background:var(--black);color:#fff;width:min(980px,calc(100vw - 24px));max-width:none;max-height:calc(100svh - 24px);margin:auto;overflow:auto}
+.gm[open]{display:block}
+.gm::backdrop{background:rgba(0,0,0,.88)}
+.gm-in{padding:20px clamp(16px,3vw,32px) 26px}
+.gm-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.gm-head .wm{width:150px;aspect-ratio:746.8/131.5}
+.gm-body{display:flex;justify-content:center;align-items:flex-start;gap:36px}
+.gm-board{position:relative;flex:none;border:4px solid var(--green);outline:none;line-height:0}
+.gm-board canvas{display:block}
+.gm-ov{position:absolute;inset:0;z-index:2;background:rgba(7,7,7,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:14px;line-height:1.3}
+.gm-ov[hidden]{display:none}
+.gm-ov p{margin:0;max-width:26ch;font-size:15px;color:#ddd}
+.gm-logo{margin:0;line-height:0}.gm-logo img{display:block;width:min(290px,85%);height:auto;margin:0 auto}#gmStart .gm-logo{margin-bottom:26px}.gm-logo--over{margin:18px 0}.gm-logo--over img{width:min(140px,50%)}
+.gm-ov .gm-big{font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1;color:#fff}
+.gm-ov .cur{color:var(--green);animation:blink 1.05s steps(1) infinite}
+.gm-ov .fc{width:84px;height:48px;color:var(--orange)}
+.gbtn{display:inline-block;border:0;font:inherit;font-weight:700;font-size:15px;letter-spacing:.04em;color:#000;cursor:pointer;text-decoration:none;--zd:8px;padding-block:10px;line-height:1.2;transition:transform .15s}
+.gbtn:hover,.gbtn:focus-visible{transform:rotate(-2deg) scale(1.05)}
+.gm-side{display:flex;flex-direction:column;gap:20px;width:210px}
+.gm-k{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--c,#fff)}
+.gm-stat b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.03em}
+.gm-next{display:flex;flex-direction:column;align-items:flex-start;width:fit-content}
+.gm-next canvas{display:block;margin-top:8px;align-self:center;margin-inline:-200px} /* equal negative margins: canvas adds no width, so it centres on the label */
+.gm-keys{list-style:none;font-size:14px;color:#aaa;line-height:1.9;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-top:16px}
+.gm-keys kbd{font:inherit;color:var(--orange);margin-right:6px;display:inline-flex;align-items:center;gap:6px;min-width:12px}
+.ga{width:.55em;height:.8em;fill:var(--orange);vertical-align:-.08em;overflow:visible}.ga.l{transform:scaleX(-1)}.ga.v{width:.8em;height:.55em}.ga.u{transform:scaleY(-1)}
+.gm-pad button{display:grid;place-items:center}.gm-pad .ga{fill:#000;width:16px;height:24px}.gm-pad .ga.v{width:24px;height:16px}
+.gm-pad{display:none;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.gm-pad button{height:56px;border:0;background:var(--c);color:#000;font:700 22px var(--font);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.gm-pad .dd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.gm-pad .dd svg+svg{margin-top:-2px}.gm-pad .gr{width:28px;height:28px;color:#000;overflow:visible}
+.gm-pad button:active{filter:brightness(1.2)}
+@media(pointer:coarse),(max-width:699px){.gm-pad{display:grid}}
+@media(max-width:699px){
+  .gm-body{flex-direction:column-reverse;align-items:center;gap:14px}
+  .gm-side{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start}
+  .gm-stat b{font-size:22px}
+  .gm-keys,.gm-stat.best{display:none}
+  .gm-head .wm{width:120px}
+}
+.gx{width:44px;height:44px;padding:0;display:grid;place-items:center}.gx:hover,.gx:focus-visible{transform:rotate(14deg)}.gx{transition:transform .2s ease-out}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs><g id="wordmark"><path d="M710.192 274.479 C685.07 274.479 665.229 294.685 665.229 319.804 C665.229 344.923 685.254 364.764 710.192 364.764 C735.127 364.764 755.152 344.923 755.152 319.804 C755.152 294.685 735.311 274.479 710.192 274.479 Z M710.192 351.294 C692.171 351.294 679.79 337.096 679.79 319.621 C679.79 302.329 692.171 287.948 710.192 287.948 C728.209 287.948 740.59 302.329 740.59 319.621 C740.59 337.096 728.209 351.294 710.192 351.294 Z" style="fill:var(--wb,currentColor)"/><path d="M382.534 286.274 C374.573 278.94 363.938 274.479 352.137 274.479 C327.014 274.479 307.173 294.685 307.173 319.804 C307.173 344.923 327.198 364.764 352.137 364.764 C363.888 364.764 374.546 360.354 382.534 353.065 L382.534 364.764 L397.096 364.764 L397.096 274.479 L382.534 274.479 Z M352.137 351.294 C334.116 351.294 321.735 337.096 321.735 319.621 C321.735 302.329 334.116 287.948 352.137 287.948 C370.154 287.948 382.534 302.329 382.534 319.621 C382.534 337.096 370.154 351.294 352.137 351.294 Z" style="fill:var(--wb,currentColor)"/><polygon points="805.169,347.835 805.169,273.796 805.169,259.234 790.607,259.234 776.421,259.234 776.421,273.796 790.607,273.796 790.607,347.835 776.421,347.835 776.421,362.398 790.607,362.398 805.169,362.398 818.307,362.398 818.307,347.835" style="fill:var(--wg,currentColor)"/><path d="M480.643 274.479 C468.841 274.479 458.206 278.94 450.245 286.274 L450.245 274.479 L450.057 274.479 L435.683 274.479 L421.309 274.479 L421.309 289.041 L435.683 289.041 L435.683 390.766 L450.245 390.766 L450.245 353.065 C458.234 360.354 468.892 364.764 480.643 364.764 C505.581 364.764 525.606 344.923 525.606 319.804 C525.606 294.685 505.765 274.479 480.643 274.479 Z M480.643 351.294 C462.626 351.294 450.245 337.096 450.245 319.621 C450.245 302.329 462.626 287.948 480.643 287.948 C498.664 287.948 511.045 302.329 511.045 319.621 C511.045 337.096 498.664 351.294 480.643 351.294 Z" style="fill:var(--wg,currentColor)"/><polygon points="274.994,259.234 274.806,259.234 260.431,259.234 246.058,259.234 246.058,273.796 260.431,273.796 260.431,347.835 246.245,347.835 246.245,362.398 260.431,362.398 274.994,362.398 288.131,362.398 288.131,347.835 274.994,347.835" style="fill:var(--wo,currentColor)"/><path d="M601.206 274.479 C589.405 274.479 578.77 278.94 570.808 286.274 L570.808 274.479 L570.621 274.479 L556.246 274.479 L541.872 274.479 L541.872 289.041 L556.246 289.041 L556.246 390.766 L570.808 390.766 L570.808 353.065 C578.797 360.354 589.455 364.764 601.206 364.764 C626.145 364.764 646.169 344.923 646.169 319.804 C646.169 294.685 626.329 274.479 601.206 274.479 Z M601.206 351.294 C583.189 351.294 570.808 337.096 570.808 319.621 C570.808 302.329 583.189 287.948 601.206 287.948 C619.227 287.948 631.608 302.329 631.608 319.621 C631.608 337.096 619.227 351.294 601.206 351.294 Z" style="fill:var(--wo,currentColor)"/><polyline points="157.531,347.835 157.531,259.234 157.343,259.234 142.969,259.234 128.595,259.234 128.595,273.796 142.969,273.796 142.969,347.835 128.783,347.835 128.783,362.398 142.969,362.398 157.531,362.398" style="fill:var(--wg,currentColor)"/><polygon points="167.957,304.809 167.957,317.021 219.661,348.343 220.321,348.742 220.321,331.907 185.582,310.915 220.321,289.921 220.321,273.086 168.165,304.682" style="fill:var(--wg,currentColor)"/></g></defs>
+<symbol id="face" viewBox="71.4 1808.4 135.2 77.6"><polygon points="72.379,1884.968 83.05,1884.968 93.446,1884.968 93.446,1874.297 83.05,1874.297 83.05,1820.042 93.583,1820.042 93.583,1809.371 83.05,1809.371 72.517,1809.371 72.379,1809.371 72.379,1874.297" style="fill:currentColor"/><polygon points="205.594,1809.371 194.923,1809.371 184.527,1809.371 184.527,1820.043 194.923,1820.043 194.923,1874.298 184.39,1874.298 184.39,1884.968 194.923,1884.968 205.456,1884.968 205.594,1884.968 205.594,1820.043" style="fill:currentColor"/><polygon points="120.294,1816.489 113.957,1816.489 97.704,1843.319 97.497,1843.661 106.232,1843.661 117.125,1825.635 128.019,1843.661 136.755,1843.661 120.36,1816.598" style="fill:currentColor"/><polygon points="164.015,1816.489 157.679,1816.489 141.425,1843.319 141.218,1843.661 149.954,1843.661 160.847,1825.635 171.741,1843.661 180.476,1843.661 164.081,1816.598" style="fill:currentColor"/><polygon points="153.039,1873.657 124.576,1873.657 124.575,1882.879 153.039,1882.879" style="fill:currentColor"/><rect x="153.039" y="1864.434" width="15.943" height="9.223" style="fill:currentColor"/><rect x="108.991" y="1864.434" width="15.943" height="9.223" style="fill:currentColor"/></symbol>
+<symbol id="garr" viewBox="0 0 47.6 68.7"><polygon points="47.545,28.803 47.545,39.891 0.599,68.331 0.0,68.693 0.0,53.408 31.542,34.347 0.0,15.285 0.0,0.0 47.356,28.688"/></symbol><symbol id="garrv" viewBox="0 0 68.7 47.6"><g transform="translate(68.7 0) rotate(90)"><polygon points="47.545,28.803 47.545,39.891 0.599,68.331 0.0,68.693 0.0,53.408 31.542,34.347 0.0,15.285 0.0,0.0 47.356,28.688"/></g></symbol>
+<symbol id="grot" viewBox="0 0 24 24"><g transform="translate(.5 1.6)"><path d="M18.5 8.25 A7.5 7.5 0 1 1 11.5 4.5" fill="none" stroke="currentColor" stroke-width="3.6"/><polygon points="16.5,4.5 10.5,-0.5 10.5,9.5" fill="currentColor"/></g></symbol>
+</svg>
+<button type="button" id="floppy" hidden aria-hidden="true"></button>
+<dialog class="gm" id="game" aria-label="Klappol tetris">
+<div class="gm-in">
+  <div class="gm-head">
+    <svg class="wm i" viewBox="128.6 259.2 746.8 131.5" role="img" aria-label="klappol"><use href="#wordmark"/><rect class="cursor" x="833.519" y="347.836" width="41.886" height="14.562" style="fill:var(--wo)"/></svg>
+    <button type="button" class="tape gbtn gx" id="gmClose" aria-label="Bezárás" style="--t:#fff"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17" stroke="#000" stroke-width="3.2" stroke-linecap="square" fill="none"/></svg></button>
+  </div>
+  <div class="gm-body">
+    <div class="gm-board" id="gmWrap" tabindex="-1">
+      <canvas id="gmCv" role="img" aria-label="Tetris játéktér"></canvas>
+      <div class="gm-ov" id="gmStart">
+        <h1 class="gm-logo"><img src="img/tetris-logo2.png" alt="Tetris" width="1480" height="400"></h1>
+        <button type="button" class="tape z gbtn" id="gmGo" style="--t:var(--green)">START</button>
+      </div>
+      <div class="gm-ov" id="gmPause" hidden>
+        <p class="gm-big">szünet<span class="cur">_</span></p>
+        <p>P vagy koppintás a folytatáshoz</p>
+      </div>
+      <div class="gm-ov" id="gmOver" hidden aria-live="polite">
+        <svg class="i fc" aria-hidden="true"><use href="#face"/></svg>
+        <h2 class="gm-logo gm-logo--over"><img src="img/game_over.svg" alt="Game over" width="1080" height="880"></h2>
+        <p id="gmFinalBest"></p>
+        <button type="button" class="tape z gbtn" id="gmAgain" style="--t:var(--blue)">ÚJRA</button>
+      </div>
+    </div>
+    <div class="gm-side">
+      <div class="gm-stat"><span class="gm-k" style="--c:var(--blue)">PONTSZÁM</span><b id="gmScore">0</b></div>
+      <div class="gm-stat"><span class="gm-k" style="--c:var(--orange)">SOROK</span><b id="gmLines">0</b></div>
+      <div class="gm-stat"><span class="gm-k" style="--c:var(--green)">SZINT</span><b id="gmLevel">1</b></div>
+      <div class="gm-stat best"><span class="gm-k">LEGJOBB</span><b id="gmBest">0</b></div>
+      <div class="gm-next"><span class="gm-k">KÖVETKEZŐ</span><canvas id="gmNx" aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+  <ul class="gm-keys">
+    <li><kbd><svg class="ga l" aria-hidden="true"><use href="#garr"/></svg><svg class="ga" aria-hidden="true"><use href="#garr"/></svg></kbd>mozgat</li>
+    <li><kbd><svg class="ga v u" aria-hidden="true"><use href="#garrv"/></svg></kbd>forgat</li>
+    <li><kbd><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></kbd>gyorsít</li>
+    <li><kbd>szóköz</kbd>leejt</li>
+    <li><kbd>P</kbd>szünet</li>
+  </ul>
+  <div class="gm-pad">
+    <button type="button" data-a="left" aria-label="Balra" style="--c:var(--blue)"><svg class="ga l" aria-hidden="true"><use href="#garr"/></svg></button>
+    <button type="button" data-a="down" aria-label="Gyorsít" style="--c:var(--blue)"><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></button>
+    <button type="button" data-a="right" aria-label="Jobbra" style="--c:var(--blue)"><svg class="ga" aria-hidden="true"><use href="#garr"/></svg></button>
+    <button type="button" data-a="rot" aria-label="Forgat" style="--c:var(--green)"><svg class="gr" aria-hidden="true"><use href="#grot"/></svg></button>
+    <button type="button" data-a="drop" aria-label="Leejt" style="--c:var(--orange)" class="dd"><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg><svg class="ga v d" aria-hidden="true"><use href="#garrv"/></svg></button>
+  </div>
+</div>
+</dialog>
+<script>
+(function(){
+/* serrated tape edges (same sawtooth as the artboard's tapes) */
+  function zig(el){
+    var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+    var d=parseFloat(getComputedStyle(el).getPropertyValue('--zd'))||12;
+    d=Math.min(d,w/4);
+    var n=Math.max(2,Math.round(h/(d*1.5))),s=h/n,p=[],i;
+    p.push(d+'px 0',(w-d)+'px 0');
+    for(i=0;i<n;i++){p.push(w+'px '+(i*s+s/2)+'px',(w-d)+'px '+((i+1)*s)+'px')}
+    p.pop();p.push((w-d)+'px '+h+'px',d+'px '+h+'px');
+    for(i=n-1;i>=0;i--){p.push('0px '+(i*s+s/2)+'px');if(i>0)p.push(d+'px '+(i*s)+'px')}
+    el.style.clipPath='polygon('+p.join(',')+')';
+  }
+  var els=[].slice.call(document.querySelectorAll('.z'));
+  function all(){els.forEach(zig)}
+  if(window.ResizeObserver){var ro=new ResizeObserver(all);els.forEach(function(e){ro.observe(e)})}
+  window.addEventListener('load',all);all();
+})();
+</script>
+<script>
+/* ---------- easter egg: tetris built from the brand blocks (floppy = trigger and bonus piece) ---------- */
+(function(){
+  var dlg=document.getElementById('game'),trig=document.getElementById('floppy');
+  if(!dlg||!trig)return;
+  if(typeof dlg.showModal!=='function'){trig.hidden=true;return}
+  var $=function(i){return document.getElementById(i)};
+  var cv=$('gmCv'),nv=$('gmNx'),wrap=$('gmWrap'),ctx=cv.getContext('2d'),nctx=nv.getContext('2d');
+  var elScore=$('gmScore'),elLines=$('gmLines'),elLevel=$('gmLevel'),elBest=$('gmBest');
+  var ovStart=$('gmStart'),ovPause=$('gmPause'),ovOver=$('gmOver'),elFinalBest=$('gmFinalBest');
+  var goBtn=$('gmGo'),pad=dlg.querySelector('.gm-pad');
+  var COLS=10,ROWS=20,cell=28,cn=16;
+  var css=getComputedStyle(document.documentElement);
+  function tok(n,d){return css.getPropertyValue(n).trim()||d}
+  var COL={B:tok('--blue','#7f94c3'),O:tok('--orange','#f24f26'),G:tok('--green','#9cc66c'),K:tok('--black','#070707')};
+  var TAPE=[COL.B,COL.O,COL.G];
+  var _=0,B='B',O='O',G='G',K='K';
+  /* flat colour blocks like the collage; K = black/white checkerboard */
+  var SHAPES={
+    I:[[_,_,_,_],[B,B,B,B],[_,_,_,_],[_,_,_,_]],
+    O:[[O,O],[O,O]],
+    T:[[_,G,_],[G,G,G],[_,_,_]],
+    L:[[_,_,O],[O,O,O],[_,_,_]],
+    J:[[B,_,_],[B,B,B],[_,_,_]],
+    S:[[_,G,G],[G,G,_],[_,_,_]],
+    Z:[[K,K,_],[_,K,K],[_,_,_]]
+  };
+  /* the floppy: orange body, blue shutter, green slot (rotates like the I piece, in a 4x4 box) */
+  var FLOPPY=[[O,B,G,O],[O,B,B,O],[O,O,O,O],[_,_,_,_]];
+  /* standard Tetris wall kicks, clockwise: [from rotation state][test] = [dx,dy] (y down) */
+  var KICK_J=[[[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],[[0,0],[1,0],[1,1],[0,-2],[1,-2]],[[0,0],[1,0],[1,-1],[0,2],[1,2]],[[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]]];
+  var KICK_I=[[[0,0],[-2,0],[1,0],[-2,1],[1,-2]],[[0,0],[-1,0],[2,0],[-1,-2],[2,1]],[[0,0],[2,0],[-1,0],[2,-1],[-1,2]],[[0,0],[1,0],[-2,0],[1,2],[-2,-1]]];
+  var KEYS=Object.keys(SHAPES);
+  var board,cur=null,next=null,bag=[],score=0,lines=0,level=1,best=0;
+  var state='idle',last=0,acc=0,clearing=null,banner=null,raf=0;
+  var LOCK=500,lockT=0,resets=0,maxY=0,downHeld=false,blockDown=false;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  try{best=+localStorage.getItem('klappol-tetris')||0}catch(e){}
+
+  function newBoard(){var b=[],y;for(y=0;y<ROWS;y++)b.push(emptyRow());return b}
+  function emptyRow(){var r=[],x;for(x=0;x<COLS;x++)r.push(0);return r}
+  function pick(){
+    if(Math.random()<.07)return{m:FLOPPY,k:'I',f:1};
+    if(!bag.length){
+      bag=KEYS.slice();
+      for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}
+    }
+    var k=bag.pop();return{m:SHAPES[k],k:k==='I'?'I':k==='O'?'O':'J'};
+  }
+  function rot(m){
+    var h=m.length,w=m[0].length,r=[],x,y;
+    for(x=0;x<w;x++){r[x]=[];for(y=h-1;y>=0;y--)r[x].push(m[y][x])}
+    return r;
+  }
+  function collide(m,px,py){
+    var r,c,x,y;
+    for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++){
+      if(!m[r][c])continue;
+      x=px+c;y=py+r;
+      if(x<0||x>=COLS||y<0||y>=ROWS)return true;
+      if(board[y][x])return true;
+    }
+    return false;
+  }
+
+  /* ---------- game flow ---------- */
+  function hud(){
+    elScore.textContent=score;elLines.textContent=lines;elLevel.textContent=level;elBest.textContent=best;
+  }
+  function reset(){
+    board=newBoard();cur=null;next=null;bag=[];score=0;lines=0;level=1;
+    clearing=null;banner=null;state='idle';acc=0;last=0;
+    ovStart.hidden=false;ovPause.hidden=true;ovOver.hidden=true;
+    hud();drawNext();
+  }
+  function start(){
+    board=newBoard();bag=[];score=0;lines=0;level=1;clearing=null;banner=null;acc=0;last=0;
+    next=pick();
+    ovStart.hidden=true;ovPause.hidden=true;ovOver.hidden=true;
+    state='play';spawn();hud();
+    wrap.focus({preventScroll:true});
+  }
+  function spawn(){
+    cur={m:next.m,k:next.k,f:next.f,r:0,x:Math.floor((COLS-next.m[0].length)/2),y:0};
+    lockT=0;resets=0;maxY=0;blockDown=downHeld;
+    next=pick();drawNext();
+    if(collide(cur.m,cur.x,cur.y))over();
+  }
+  function interval(){return Math.max(90,760-(level-1)*65)}
+  function lock(){
+    var r,c,m=cur.m,f=cur.f;
+    for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++)if(m[r][c]&&cur.y+r>=0)board[cur.y+r][cur.x+c]=m[r][c];
+    cur=null;
+    if(f){score+=50}
+    var full=[],y,x;
+    for(y=0;y<ROWS;y++){
+      for(x=0;x<COLS&&board[y][x];x++);
+      if(x===COLS)full.push(y);
+    }
+    if(full.length){
+      clearing={rows:full,t0:performance.now(),dur:reduce?120:520};
+      state='clear';
+    }else spawn();
+    hud();
+  }
+  function finishClear(){
+    var rows=clearing.rows,n=rows.length,i,pts=[0,100,300,500,800][n]*level;
+    for(i=0;i<n;i++){board.splice(rows[i],1);board.unshift(emptyRow())}
+    score+=pts;lines+=n;level=1+Math.floor(lines/10);
+    if(n===4)say('klappol! +'+pts,COL.O);
+    clearing=null;state='play';acc=0;
+    spawn();hud();
+  }
+  function over(){
+    state='over';cur=null;
+    if(score>best){
+      best=score;
+      try{localStorage.setItem('klappol-tetris',String(best))}catch(e){}
+    }
+    elFinalBest.textContent=score+' pont · Legjobb: '+best;
+    ovOver.hidden=false;
+    hud();
+    $('gmAgain').focus({preventScroll:true});
+  }
+  function say(text,color){banner={text:text,color:color,t0:performance.now(),dur:1300}}
+  function pause(){if(state!=='play')return;state='pause';ovPause.hidden=false}
+  function resume(){if(state!=='pause')return;state='play';ovPause.hidden=true;last=0;acc=0;wrap.focus({preventScroll:true})}
+
+  /* ---------- moves ---------- */
+  function move(d){if(!collide(cur.m,cur.x+d,cur.y)){cur.x+=d;touched()}}
+  function soft(){
+    if(!collide(cur.m,cur.x,cur.y+1)){cur.y++;score++;acc=0;hud()}
+  }
+  /* a successful move/rotate on the ground restarts the lock delay (up to 15 times per row) */
+  function touched(){
+    if(cur.y>maxY){maxY=cur.y;resets=0}
+    if(collide(cur.m,cur.x,cur.y+1)&&resets<15){lockT=0;resets++}
+  }
+  function hard(){
+    while(!collide(cur.m,cur.x,cur.y+1)){cur.y++;score+=2}
+    lock();
+  }
+  function rotate(){
+    if(cur.k==='O')return;
+    var m=rot(cur.m),t=(cur.k==='I'?KICK_I:KICK_J)[cur.r],i;
+    for(i=0;i<t.length;i++){
+      if(!collide(m,cur.x+t[i][0],cur.y+t[i][1])){cur.m=m;cur.x+=t[i][0];cur.y+=t[i][1];cur.r=(cur.r+1)%4;touched();return}
+    }
+  }
+  function act(a){
+    if(state!=='play'||!cur)return;
+    if(a==='left')move(-1);
+    else if(a==='right')move(1);
+    else if(a==='down')soft();
+    else if(a==='rot')rotate();
+    else if(a==='drop')hard();
+  }
+
+  /* ---------- drawing ---------- */
+  function setup(c,w,h){
+    var r=window.devicePixelRatio||1,x=c.getContext('2d');
+    c.width=Math.round(w*r);c.height=Math.round(h*r);
+    c.style.width=w+'px';c.style.height=h+'px';
+    x.setTransform(r,0,0,r,0,0);
+    return x;
+  }
+  function fit(){
+    var mob=matchMedia('(max-width:699px)').matches,W=Math.min(dlg.clientWidth||innerWidth,980),H=innerHeight;
+    var hasPad=pad&&pad.offsetParent!==null;
+    var availH=H-(mob?330:170)-(hasPad&&!mob?80:0);
+    var availW=mob?Math.min(W,innerWidth)-72:W-64-250;
+    cell=Math.max(14,Math.min(34,Math.floor(Math.min(availH/ROWS,availW/COLS))));
+    cn=Math.max(9,Math.floor(cell*(mob?.55:.8)));
+    ctx=setup(cv,COLS*cell,ROWS*cell);
+    nctx=setup(nv,6*cn,4*cn);
+    drawNext();
+  }
+  function drawCell(c,code,gx,gy,px,py,s){
+    if(code==='K'){
+      /* tetris-z2: every cell is a 2x2 checker, black top-left + bottom-right, white the other two */
+      var h=Math.round(s/2);
+      c.fillStyle='#fff';c.fillRect(px,py,s+.5,s+.5);
+      c.fillStyle=COL.K;c.fillRect(px,py,h,h);c.fillRect(px+h,py+h,s-h+.5,s-h+.5);
+      return;
+    }
+    c.fillStyle=COL[code];
+    c.fillRect(px,py,s+.5,s+.5);
+  }
+  function drawNext(){
+    nctx.clearRect(0,0,6*cn,4*cn);
+    if(!next)return;
+    var m=next.m,r,c,x0=9,x1=-1,y0=9,y1=-1;
+    for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++)if(m[r][c]){x0=Math.min(x0,c);x1=Math.max(x1,c);y0=Math.min(y0,r);y1=Math.max(y1,r)}
+    var ox=Math.floor((6-(x1-x0+1))*cn/2)-x0*cn,oy=Math.floor((4-(y1-y0+1))*cn/2)-y0*cn;
+    for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++)if(m[r][c])drawCell(nctx,m[r][c],c,r,ox+c*cn,oy+r*cn,cn);
+  }
+  /* serrated tape strip, same sawtooth as the site's labels */
+  function tape(c,x,y,w,h,d,fill){
+    var n=Math.max(2,Math.round(h/(d*1.5))),s=h/n,i;
+    c.beginPath();c.moveTo(x+d,y);c.lineTo(x+w-d,y);
+    for(i=0;i<n;i++){c.lineTo(x+w,y+i*s+s/2);c.lineTo(x+w-d,y+(i+1)*s)}
+    c.lineTo(x+d,y+h);
+    for(i=n-1;i>=0;i--){c.lineTo(x,y+i*s+s/2);c.lineTo(x+d,y+i*s)}
+    c.closePath();c.fillStyle=fill;c.fill();
+  }
+  function render(T){
+    var W=COLS*cell,H=ROWS*cell,x,y,r,c,m,gy,rows=clearing?clearing.rows:null;
+    ctx.fillStyle='#3a3a3a';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;ctx.beginPath();
+    for(x=1;x<COLS;x++){ctx.moveTo(x*cell+.5,0);ctx.lineTo(x*cell+.5,H)}
+    for(y=1;y<ROWS;y++){ctx.moveTo(0,y*cell+.5);ctx.lineTo(W,y*cell+.5)}
+    ctx.stroke();
+    if(board)for(y=0;y<ROWS;y++){
+      if(rows&&rows.indexOf(y)>-1)continue;
+      for(x=0;x<COLS;x++)if(board[y][x])drawCell(ctx,board[y][x],x,y,x*cell,y*cell,cell);
+    }
+    if(cur&&(state==='play'||state==='pause')){
+      m=cur.m;
+      for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++)if(m[r][c])
+        drawCell(ctx,m[r][c],cur.x+c,cur.y+r,(cur.x+c)*cell,(cur.y+r)*cell,cell);
+    }
+    if(clearing){
+      var p=Math.min(1,(T-clearing.t0)/clearing.dur),off=p<.3?0:Math.pow((p-.3)/.7,2)*(W+cell*2),d=cell*.28,i;
+      ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+      for(i=0;i<rows.length;i++){
+        y=rows[i]*cell;
+        tape(ctx,-d+off,y,W+2*d,cell,d,TAPE[i%3]);
+      }
+      ctx.restore();
+    }
+    if(banner){
+      var q=(T-banner.t0)/banner.dur;
+      if(q>=1)banner=null;
+      else{
+        var fs=Math.floor(cell*.8),tw,bw,bh=fs*1.7;
+        ctx.save();ctx.font='700 '+fs+'px Helvetica,Arial,sans-serif';
+        tw=ctx.measureText(banner.text).width;bw=tw+fs*1.6;
+        ctx.translate(W/2,H*.4-q*cell*1.5);ctx.rotate(-.05);
+        tape(ctx,-bw/2,-bh/2,bw,bh,fs*.3,banner.color);
+        ctx.fillStyle='#000';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(banner.text,0,2);
+        ctx.restore();
+      }
+    }
+  }
+  function loop(T){
+    raf=requestAnimationFrame(loop);
+    var dt=last?Math.min(T-last,100):0;last=T;
+    if(state==='play'){
+      if(cur){
+        if(collide(cur.m,cur.x,cur.y+1)){lockT+=dt;if(lockT>=LOCK)lock()}
+        else{
+          lockT=0;acc+=dt;
+          if(acc>=interval()){acc=0;cur.y++;if(cur.y>maxY){maxY=cur.y;resets=0}}
+        }
+      }
+    }else if(state==='clear'&&T-clearing.t0>=clearing.dur)finishClear();
+    render(T);
+  }
+
+  /* ---------- open / close ---------- */
+  function unlock(){document.body.classList.remove('gm-lock')}
+  function closeGame(){if(dlg.open)dlg.close();unlock()}
+  trig.addEventListener('click',function(){
+    dlg.showModal();
+    document.body.classList.add('gm-lock');
+    fit();reset();
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+    goBtn.focus({preventScroll:true});
+  });
+  dlg.addEventListener('close',function(){cancelAnimationFrame(raf);state='idle';downHeld=blockDown=false;unlock()});
+  $('gmClose').addEventListener('click',closeGame);
+  goBtn.addEventListener('click',start);
+  $('gmAgain').addEventListener('click',start);
+  ovPause.addEventListener('click',resume);
+  addEventListener('resize',function(){if(dlg.open)fit()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
+
+  /* ---------- input ---------- */
+  document.addEventListener('keydown',function(e){
+    if(!dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,a=null;
+    if(e.target.closest&&e.target.closest('button,a')&&(k==='Enter'||k===' '))return;
+    if((k==='Enter'||k===' ')&&(state==='idle'||state==='over')){e.preventDefault();start();return}
+    if(k==='p'||k==='P'){e.preventDefault();if(state==='play')pause();else resume();return}
+    if(k==='ArrowLeft'||k==='a'||k==='A')a='left';
+    else if(k==='ArrowRight'||k==='d'||k==='D')a='right';
+    else if(k==='ArrowDown'||k==='s'||k==='S')a='down';
+    else if(k==='ArrowUp'||k==='w'||k==='W'||k==='x'||k==='X')a='rot';
+    else if(k===' ')a='drop';
+    if(!a)return;
+    e.preventDefault();
+    if(e.repeat&&(a==='rot'||a==='drop'))return;
+    if(a==='down'){if(downHeld&&blockDown)return;downHeld=true}
+    act(a);
+  });
+  document.addEventListener('keyup',function(e){
+    var k=e.key;
+    if(k==='ArrowDown'||k==='s'||k==='S'){downHeld=false;blockDown=false}
+  });
+  [].forEach.call(dlg.querySelectorAll('.gm-pad button'),function(b){
+    var a=b.getAttribute('data-a'),tm=0,rp=0;
+    function stop(){clearTimeout(tm);clearInterval(rp)}
+    b.addEventListener('pointerdown',function(e){
+      e.preventDefault();act(a);
+      if(a==='left'||a==='right'||a==='down')tm=setTimeout(function(){rp=setInterval(function(){act(a)},90)},220);
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stop)});
+    b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    b.addEventListener('click',function(e){if(e.detail===0)act(a)});
+  });
+})();
+</script>
+<script>
+/* ---------- v18: the game runs in its own window (opened by the floppy in the header) ---------- */
+(function(){
+  var dlg=document.getElementById('game'),trig=document.getElementById('floppy');
+  /* closing the game (X / Esc) closes the window; opened directly -> back to the site */
+  dlg.addEventListener('close',function(){window.close();setTimeout(function(){if(!window.closed)location.href='index.html'},150)});
+  trig.click();
+})();
+</script>
+</body></html>

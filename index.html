@@ -1,61 +1,238 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>klappol — Hamarosan</title>
-<style>
-  :root{
-    --green:  #9cc66c;
-    --orange: #f24f26;
-    --blue:   #7f94c3;
-    --black:  #070707;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>klappol appfejlesztés</title>
+<meta name="description" content="Egyedi ügyviteli rendszerek, folyamat-automatizálás és szoftverfejlesztés kisvállalkozásoknak. Az első konzultáció ingyenes.">
+<link rel="canonical" href="https://klappol.com/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="Klappol">
+<meta property="og:title" content="klappol appfejlesztés">
+<meta property="og:description" content="A kisebb automatizálásoktól az összetett ügyviteli rendszerekig. Az első konzultáció ingyenes.">
+<meta property="og:url" content="https://klappol.com/">
+<meta property="og:image" content="https://klappol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="klappol – ügyviteli rendszerek és automatizálás kisvállalkozásoknak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="klappol appfejlesztés">
+<meta name="twitter:description" content="A kisebb automatizálásoktól az összetett ügyviteli rendszerekig. Az első konzultáció ingyenes.">
+<meta name="twitter:image" content="https://klappol.com/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/helvetica-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://klappol.com/#org",
+  "name": "Klappol",
+  "url": "https://klappol.com/",
+  "logo": "https://klappol.com/logo.png",
+  "image": "https://klappol.com/og-image.png",
+  "email": "hello@klappol.com",
+  "description": "Digitális megoldások kisvállalkozásoknak: a kisebb automatizálásoktól az összetett ügyviteli rendszerekig.",
+  "areaServed": { "@type": "Country", "name": "Magyarország" },
+  "knowsLanguage": "hu",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Szolgáltatások",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Folyamatok feltérképezése" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ügyviteli rendszerek tervezése és fejlesztése" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Folyamat-automatizálás" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tanácsadás és oktatás" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Támogatás és üzemeltetés" } }
+    ]
   }
-  *{ box-sizing: border-box; }
-  html, body{ margin: 0; height: 100%; }
-  body{
-    background: var(--black);
-    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cs-text{
-    font-weight: 800;
-    font-size: clamp(2rem, 8vw, 5.5rem);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    padding: 0 1.5rem;
-  }
-  .cs-text span{ display: inline-block; }
-  .c1{ color: var(--green); }
-  .c2{ color: var(--orange); }
-  .c3{ color: var(--blue); }
-
-  .cs-cursor{
-    width: 0.62em;
-    height: 0.12em;
-    background: var(--orange);
-    margin-left: 0.08em;
-    margin-bottom: -0.02em;
-    vertical-align: 0.02em;
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink{
-    0%, 49%   { opacity: 1; }
-    50%, 100% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .cs-cursor{ animation: none; }
-  }
-</style>
+}
+</script>
 </head>
 <body>
 
-  <h1 class="cs-text">
-    <span class="c1">C</span><span class="c2">o</span><span class="c3">m</span><span class="c1">i</span><span class="c2">n</span><span class="c3">g</span> <span class="c1">s</span><span class="c2">o</span><span class="c3">o</span><span class="c1">n</span><span class="cs-cursor"></span>
-  </h1>
+<a href="#top" class="float-k" aria-label="Klappol – vissza a tetejére"><img class="float-k__bg" src="img/k_logo_black.svg" alt="" width="73" height="62"><img class="float-k__plain" src="img/k-small.svg" alt="" width="26" height="29"></a>
+<a href="#kontakt" class="float-at" aria-label="Kontakt"><img src="img/at-footer.svg" alt="" width="88" height="101"></a>
 
+<header class="hero" id="top">
+  <div class="wrap hero__inner">
+    <aside class="hero__side">
+      <span class="hero__k-slot" aria-hidden="true"></span>
+      <nav class="nav" aria-label="Fő navigáció">
+        <ul>
+          <li><a class="tab tab--blue" href="#mit">MIT</a></li>
+          <li><a class="tab tab--orange" href="#hogyan">HOGYAN</a></li>
+          <li><a class="tab tab--green" href="#kik">KIK</a></li>
+        </ul>
+      </nav>
+      <span class="hero__at-slot" aria-hidden="true"></span>
+      <a class="hero__disk" href="tetris.html" target="_blank" aria-label="Tetris játék (új ablakban nyílik)"><img src="img/disk.svg" alt="" width="83" height="65"></a>
+    </aside>
+
+    <div class="hero__main">
+      <h1 class="ribbons">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956.077 389.201" class="ribbons__svg" aria-hidden="true" focusable="false"><g id="Layer_2" data-name="Layer 2"><polygon points="904.463,286.288 887.293,279.274 887.293,279.268 904.108,271.44 886.937,264.426 886.937,264.426 16.815,285.27 0,293.098 17.17,300.112 17.17,300.118 0.356,307.947 17.526,314.96 17.526,314.967 0.711,322.795 17.882,329.809 17.882,329.815 1.067,337.643 18.237,344.657 18.237,344.663 1.423,352.491 18.593,359.505 18.593,359.511 1.779,367.339 18.949,374.353 18.949,374.359 2.134,382.187 19.304,389.201 19.304,389.201 889.427,368.357 889.427,368.357 906.242,360.529 889.072,353.515 889.071,353.509 905.886,345.68 888.716,338.666 888.716,338.66 905.53,330.832 888.36,323.818 888.36,323.812 905.175,315.984 888.005,308.97 888.004,308.964 904.819,301.136 887.649,294.122 887.649,294.116" fill="#9cc66c" /><g><polygon points="590.778,314.29 590.971,322.023 558.724,342.674 558.313,342.937 558.047,332.277 579.713,318.435 557.384,305.689 557.118,295.029 590.644,314.213" fill="#070707" /><polygon points="624.928,313.438 625.121,321.171 592.875,341.822 592.464,342.085 592.198,331.425 613.864,317.583 591.534,304.838 591.269,294.177 624.794,313.361" fill="#070707" /><polygon points="659.079,312.586 659.272,320.319 627.026,340.97 626.614,341.233 626.348,330.573 648.015,316.731 625.685,303.986 625.419,293.326 658.945,312.509" fill="#070707" /></g><g><path d="M432.649 302.039 C416.662 302.437 404.356 315.611 404.755 331.596 C405.154 347.582 418.212 359.89 434.082 359.494 C449.95 359.098 462.379 346.154 461.98 330.169 C461.581 314.184 448.634 301.64 432.649 302.039 Z M433.869 350.922 C422.4 351.208 414.296 342.369 414.019 331.249 C413.744 320.245 421.395 310.896 432.863 310.61 C444.328 310.324 452.436 319.28 452.71 330.284 C452.988 341.404 445.334 350.636 433.869 350.922 Z" fill="#070707" /><path d="M224.322 314.746 C219.139 310.205 212.301 307.535 204.791 307.722 C188.803 308.121 176.498 321.295 176.896 337.28 C177.295 353.266 190.354 365.574 206.224 365.178 C213.702 364.991 220.415 362.016 225.383 357.25 L225.568 364.695 L234.835 364.464 L233.402 307.009 L224.135 307.24 Z M206.01 356.606 C194.542 356.892 186.438 348.053 186.161 336.933 C185.886 325.929 193.536 316.58 205.005 316.294 C216.47 316.008 224.577 324.963 224.852 335.968 C225.129 347.088 217.476 356.32 206.01 356.606 Z" fill="#070707" /><polygon points="494.255,347.213 493.079,300.096 492.848,290.83 483.581,291.061 474.554,291.286 474.785,300.553 483.812,300.328 484.988,347.445 475.96,347.67 476.191,356.937 485.219,356.712 494.486,356.481 502.846,356.272 502.615,347.005" fill="#070707" /><path d="M286.569 305.683 C279.059 305.87 272.361 308.878 267.412 313.671 L267.225 306.165 L267.105 306.168 L257.958 306.396 L248.81 306.624 L249.042 315.891 L258.189 315.663 L259.804 380.399 L269.07 380.167 L268.472 356.175 C273.672 360.687 280.524 363.324 288.002 363.138 C303.873 362.742 316.301 349.798 315.902 333.813 C315.503 317.828 302.556 305.284 286.569 305.683 Z M287.788 354.566 C276.323 354.852 268.219 346.013 267.941 334.893 C267.667 323.889 275.317 314.54 286.783 314.254 C298.251 313.968 306.358 322.923 306.633 333.928 C306.91 345.048 299.257 354.28 287.788 354.566 Z" fill="#070707" /><polygon points="155.457,299.246 155.337,299.249 146.189,299.477 137.042,299.705 137.274,308.972 146.421,308.744 147.596,355.861 138.568,356.086 138.799,365.353 147.827,365.128 157.094,364.897 165.455,364.688 165.223,355.421 156.863,355.63" fill="#070707" /><path d="M363.293 303.769 C355.783 303.956 349.086 306.964 344.136 311.758 L343.948 304.251 L343.829 304.254 L334.682 304.482 L325.534 304.711 L325.765 313.977 L334.913 313.749 L336.528 378.485 L345.794 378.254 L345.196 354.262 C350.396 358.774 357.248 361.411 364.726 361.224 C380.596 360.828 393.025 347.884 392.626 331.899 C392.227 315.914 379.28 303.37 363.293 303.769 Z M364.512 352.652 C353.047 352.938 344.942 344.099 344.665 332.979 C344.391 321.975 352.041 312.626 363.507 312.34 C374.975 312.054 383.082 321.01 383.357 332.014 C383.634 343.134 375.98 352.366 364.512 352.652 Z" fill="#070707" /><polygon points="88.064,329.948 88.258,337.719 121.659,356.831 122.085,357.074 121.818,346.361 99.377,333.554 121.151,319.642 120.884,308.929 88.195,329.864" fill="#070707" /><polygon points="512.296,346.764 538.951,346.099 539.182,355.366 512.527,356.03" fill="#070707" /><polygon points="82.478,366.532 73.258,366.762 64.276,366.986 64.046,357.766 73.028,357.542 71.859,310.664 62.758,310.891 62.528,301.672 71.629,301.445 80.73,301.218 80.849,301.215 82.248,357.312" fill="#070707" /></g><polygon points="905.337,159.551 888.34,152.128 888.34,152.122 905.337,144.699 888.34,137.276 888.34,137.276 17.968,137.276 0.971,144.699 17.968,152.122 17.968,152.128 0.971,159.551 17.968,166.974 17.968,166.98 0.971,174.404 17.968,181.827 17.968,181.833 0.971,189.256 17.968,196.679 17.968,196.685 0.971,204.109 17.968,211.532 17.968,211.538 0.971,218.961 17.968,226.384 17.968,226.39 0.971,233.813 17.968,241.237 17.968,241.236 888.34,241.236 888.34,241.237 905.337,233.813 888.34,226.39 888.34,226.384 905.337,218.961 888.34,211.538 888.34,211.532 905.337,204.109 888.34,196.685 888.34,196.679 905.337,189.256 888.34,181.833 888.34,181.827 905.337,174.404 888.34,166.98 888.34,166.974" fill="#f24f26" /><g><path d="M721.828 164.406 C705.835 164.406 693.205 177.269 693.205 193.259 C693.205 209.249 705.953 221.879 721.828 221.879 C737.7 221.879 750.448 209.249 750.448 193.259 C750.448 177.269 737.818 164.406 721.828 164.406 Z M721.828 213.305 C710.356 213.305 702.475 204.266 702.475 193.143 C702.475 182.135 710.356 172.98 721.828 172.98 C733.297 172.98 741.178 182.135 741.178 193.143 C741.178 204.266 733.297 213.305 721.828 213.305 Z" fill="#070707" /><path d="M513.249 171.915 C508.181 167.246 501.411 164.406 493.899 164.406 C477.906 164.406 465.276 177.269 465.276 193.259 C465.276 209.249 478.023 221.879 493.899 221.879 C501.379 221.879 508.164 219.072 513.249 214.432 L513.249 221.879 L522.519 221.879 L522.519 164.406 L513.249 164.406 Z M493.899 213.305 C482.427 213.305 474.546 204.266 474.546 193.143 C474.546 182.135 482.427 172.98 493.899 172.98 C505.368 172.98 513.249 182.135 513.249 193.143 C513.249 204.266 505.368 213.305 493.899 213.305 Z" fill="#070707" /><polygon points="782.288,211.103 782.288,163.971 782.288,154.702 773.018,154.702 763.987,154.702 763.987,163.971 773.018,163.971 773.018,211.103 763.987,211.103 763.987,220.373 773.018,220.373 782.288,220.373 790.651,220.373 790.651,211.103" fill="#070707" /><path d="M575.702 164.406 C568.19 164.406 561.419 167.246 556.352 171.915 L556.352 164.406 L556.232 164.406 L547.082 164.406 L537.932 164.406 L537.932 173.676 L547.082 173.676 L547.082 238.431 L556.352 238.431 L556.352 214.432 C561.437 219.072 568.222 221.879 575.702 221.879 C591.578 221.879 604.325 209.249 604.325 193.259 C604.325 177.269 591.695 164.406 575.702 164.406 Z M575.702 213.305 C564.233 213.305 556.352 204.266 556.352 193.143 C556.352 182.135 564.233 172.98 575.702 172.98 C587.174 172.98 595.055 182.135 595.055 193.143 C595.055 204.266 587.174 213.305 575.702 213.305 Z" fill="#070707" /><polygon points="444.791,154.702 444.672,154.702 435.521,154.702 426.371,154.702 426.371,163.971 435.521,163.971 435.521,211.103 426.491,211.103 426.491,220.373 435.521,220.373 444.791,220.373 453.154,220.373 453.154,211.103 444.791,211.103" fill="#070707" /><path d="M652.45 164.406 C644.938 164.406 638.168 167.246 633.099 171.915 L633.099 164.406 L632.98 164.406 L623.83 164.406 L614.679 164.406 L614.679 173.676 L623.83 173.676 L623.83 238.431 L633.099 238.431 L633.099 214.432 C638.185 219.072 644.97 221.879 652.45 221.879 C668.325 221.879 681.072 209.249 681.072 193.259 C681.072 177.269 668.442 164.406 652.45 164.406 Z M652.45 213.305 C640.981 213.305 633.099 204.266 633.099 193.143 C633.099 182.135 640.981 172.98 652.45 172.98 C663.922 172.98 671.803 182.135 671.803 193.143 C671.803 204.266 663.922 213.305 652.45 213.305 Z" fill="#070707" /><polygon points="376.654,183.714 376.654,191.487 409.568,211.426 409.988,211.68 409.988,200.964 387.874,187.6 409.988,174.236 409.988,163.52 376.787,183.633" fill="#070707" /><rect x="800.335" y="211.104" width="26.663" height="9.269" fill="#070707" /><polygon points="370.157,220.147 360.935,220.147 351.95,220.147 351.95,210.924 360.935,210.924 360.935,164.032 351.831,164.032 351.831,154.81 360.935,154.81 370.038,154.81 370.157,154.81 370.157,210.924" fill="#070707" /></g><g><polygon points="195.4,219.206 204.578,219.206 213.518,219.206 213.518,210.028 204.578,210.028 204.578,163.367 213.636,163.367 213.636,154.191 204.578,154.191 195.519,154.191 195.4,154.191 195.4,210.028" fill="#070707" /><polygon points="309.967,154.191 300.79,154.191 291.85,154.191 291.85,163.368 300.79,163.368 300.79,210.029 291.731,210.029 291.731,219.206 300.79,219.206 309.849,219.206 309.967,219.206 309.967,163.368" fill="#070707" /><polygon points="250.41,174.721 250.41,169.271 227.336,155.293 227.041,155.115 227.041,162.628 242.544,171.996 227.041,181.365 227.041,188.878 250.316,174.778" fill="#070707" /><polygon points="258.096,169.272 258.096,174.722 281.17,188.7 281.465,188.878 281.465,181.365 265.962,171.997 281.465,162.628 281.465,155.115 258.189,169.215" fill="#070707" /><rect x="240.444" y="210.143" width="24.479" height="9.177" fill="#070707" /><rect x="264.923" y="200.966" width="13.712" height="9.177" fill="#070707" /><rect x="227.041" y="200.966" width="13.712" height="9.177" fill="#070707" /></g><g><polygon points="86.13,186.305 86.13,194.041 53.379,213.881 52.961,214.134 52.961,203.47 74.966,190.173 52.961,176.875 52.961,166.211 85.998,186.225" fill="#070707" /><polygon points="120.291,186.305 120.291,194.041 87.54,213.881 87.122,214.134 87.122,203.47 109.127,190.173 87.122,176.875 87.122,166.211 120.159,186.225" fill="#070707" /><polygon points="154.452,186.305 154.452,194.041 121.701,213.881 121.283,214.134 121.283,203.47 143.288,190.173 121.283,176.875 121.283,166.211 154.32,186.225" fill="#070707" /></g><polygon points="955.422,61.397 938.769,53.232 938.769,53.226 956.077,46.559 939.424,38.394 939.424,38.394 69.899,0 52.591,6.666 69.244,14.832 69.244,14.838 51.936,21.504 68.589,29.67 68.589,29.676 51.28,36.342 67.934,44.508 67.933,44.514 50.625,51.18 67.278,59.346 67.278,59.352 49.97,66.018 66.623,74.184 66.623,74.19 49.315,80.856 65.968,89.022 65.968,89.028 48.66,95.694 65.313,103.86 65.313,103.86 934.838,142.253 934.838,142.254 952.146,135.587 935.493,127.422 935.493,127.415 952.802,120.749 936.148,112.584 936.149,112.578 953.457,105.911 936.803,97.746 936.804,97.74 954.112,91.073 937.459,82.908 937.459,82.902 954.767,76.235 938.114,68.07 938.114,68.064" fill="#7f94c3" /><g><polygon points="640.49,68.775 640.146,76.502 606.545,94.866 606.116,95.1 606.591,84.447 629.165,72.142 607.774,57.877 608.248,47.225 640.362,68.688" fill="#070707" /><polygon points="674.618,70.294 674.274,78.022 640.672,96.386 640.244,96.619 640.718,85.967 663.293,73.662 641.901,59.397 642.376,48.744 674.49,70.208" fill="#070707" /><polygon points="708.746,71.814 708.401,79.542 674.8,97.906 674.371,98.139 674.846,87.486 697.42,75.181 676.029,60.917 676.503,50.264 708.617,71.728" fill="#070707" /></g><g><path d="M483.593 45.58 C467.617 44.869 454.427 57.157 453.715 73.131 C453.004 89.106 465.177 102.29 481.036 102.997 C496.893 103.703 510.19 91.652 510.901 75.678 C511.613 59.704 499.567 46.292 483.593 45.58 Z M481.418 94.431 C469.957 93.92 462.486 84.54 462.981 73.427 C463.47 62.431 471.751 53.636 483.212 54.146 C494.669 54.656 502.136 64.153 501.646 75.149 C501.151 86.262 492.875 94.941 481.418 94.431 Z" fill="#070707" /><polygon points="541.915,94.921 544.012,47.836 544.425,38.576 535.164,38.163 526.143,37.761 525.73,47.022 534.752,47.423 532.655,94.508 523.633,94.107 523.221,103.367 532.243,103.769 541.503,104.182 549.858,104.554 550.27,95.293" fill="#070707" /><path d="M337.612 39.079 C330.107 38.745 323.217 41.281 317.947 45.719 L318.281 38.218 L318.162 38.213 L309.02 37.806 L299.879 37.399 L299.467 46.659 L308.608 47.066 L305.727 111.758 L314.988 112.17 L316.055 88.195 C320.929 93.056 327.582 96.163 335.055 96.495 C350.915 97.202 364.211 85.151 364.923 69.177 C365.634 53.202 353.589 39.791 337.612 39.079 Z M335.437 87.929 C323.979 87.419 316.508 78.039 317.002 66.926 C317.492 55.93 325.773 47.135 337.231 47.645 C348.691 48.155 356.158 57.652 355.668 68.648 C355.173 79.761 346.897 88.44 335.437 87.929 Z" fill="#070707" /><polygon points="207.263,23.56 207.143,23.555 198.002,23.148 188.861,22.741 188.448,32.001 197.589,32.408 195.492,79.493 186.471,79.091 186.058,88.352 195.08,88.754 204.341,89.166 212.695,89.538 213.108,80.278 204.753,79.906" fill="#070707" /><path d="M414.284 42.494 C406.779 42.159 399.889 44.695 394.619 49.134 L394.953 41.633 L394.833 41.627 L385.692 41.22 L376.551 40.813 L376.138 50.074 L385.28 50.481 L382.399 115.172 L391.659 115.585 L392.727 91.609 C397.601 96.471 404.254 99.577 411.727 99.91 C427.587 100.616 440.883 88.566 441.594 72.591 C442.306 56.617 430.261 43.205 414.284 42.494 Z M412.109 91.344 C400.651 90.834 393.179 81.454 393.674 70.341 C394.164 59.344 402.445 50.549 413.903 51.059 C425.363 51.57 432.829 61.066 432.34 72.063 C431.845 83.176 423.569 91.854 412.109 91.344 Z" fill="#070707" /><polygon points="137.902,49.512 137.556,57.278 169.55,78.661 169.959,78.934 170.436,68.228 148.938,53.894 171.625,41.527 172.101,30.821 138.039,49.437" fill="#070707" /><polygon points="559.945,95.724 586.582,96.911 586.169,106.171 559.532,104.985" fill="#070707" /><polygon points="129.791,85.621 120.577,85.21 111.601,84.81 112.012,75.597 120.988,75.996 123.074,29.15 113.979,28.745 114.39,19.532 123.484,19.937 132.579,20.342 132.698,20.348 130.201,76.407" fill="#070707" /><path d="M273.309 44.508 C268.464 39.63 261.842 36.498 254.354 36.165 C238.412 35.455 225.252 47.716 224.542 63.654 C223.832 79.594 235.978 92.749 251.802 93.454 C259.259 93.786 266.147 91.289 271.421 86.889 L271.091 94.313 L280.331 94.724 L282.882 37.435 L273.642 37.024 Z M252.183 84.907 C240.748 84.398 233.294 75.038 233.787 63.95 C234.276 52.978 242.538 44.202 253.973 44.712 C265.406 45.221 272.855 54.696 272.366 65.668 C271.873 76.756 263.616 85.416 252.183 84.907 Z" fill="#070707" /></g></g></svg>
+        <span class="sr-only">Klappol – </span>
+        <span class="ribbons__t ribbons__t--1">digitális<br>megoldások</span>
+        <span class="ribbons__t ribbons__t--2">hogy minden<br>klappoljon</span>
+      </h1>
+      <p class="hero__tag">
+        <img src="img/chev-right-blue.svg" alt="" width="103" height="49">
+        <span class="hero__tag-t"><span>a kisebb automatizálásoktól az</span> <span>összetett ügyviteli rendszerekig</span></span>
+      </p>
+    </div>
+    <span class="hero__scroll" aria-hidden="true"></span>
+  </div>
+</header>
+<div class="stripe stripe--orange" aria-hidden="true"></div>
+
+<main>
+  <!-- MIT -->
+  <section class="sec sec--blue" id="mit" aria-labelledby="mit-h">
+    <div class="wrap mit">
+      <div class="mit__left">
+        <h2 class="h" id="mit-h"><span class="h__big">MIT</span> vállalunk</h2>
+        <ul class="tags">
+          <li>FELTÉRKÉPEZÉS</li>
+          <li>FOLYAMATFEJLESZTÉS</li>
+          <li>TANÁCSADÁS</li>
+          <li>TERVEZÉS</li>
+          <li>TECHNOLÓGIAI KIVITELEZÉS</li>
+          <li>TÁMOGATÁS</li>
+        </ul>
+        <p class="mit__text">Olyan digitális megoldásokat tervezünk, amely valóban megkönnyíti a napi munkát. Számunkra nem a technológia a fontos, hanem hogy megtaláljuk azt az egyszerű, de testre szabott megoldást, amely valóban segíti a vállalkozásod fejlődését.</p>
+      </div>
+      <div class="help">
+        <h3 class="help__h">AMIBEN SEGÍTÜNK</h3>
+        <ul class="help__list">
+          <li>árajánlatok generálása</li>
+          <li>projektek követése</li>
+          <li>gyártási folyamatok követése</li>
+          <li>törzsadatkezelés</li>
+          <li>készletnyilvántartás</li>
+          <li>ügyféladatok rendszerezése</li>
+          <li>riportok és értesítések</li>
+          <li>statisztikák és kimutatások</li>
+          <li>folyamat automatizálások</li>
+        </ul>
+        <form class="ask" id="ask" novalidate>
+          <label class="ask__row ask__label" id="ask-l" for="ask-q">miben segíthetünk?</label>
+          <div class="ask__row ask__field">
+            <input class="ask__input" id="ask-q" type="text" name="message" autocomplete="off" spellcheck="false" enterkeyhint="send">
+            <span class="ask__cur ask__cur2" aria-hidden="true"></span>
+            <span class="ask__hint" aria-hidden="true">kattints ide és írj valamit</span>
+          </div>
+          <div class="ask__spacer" aria-hidden="true"></div>
+          <div class="ask__row ask__row3"><span class="ask__msg" id="ask-msg" role="status" aria-live="polite"></span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOGYAN -->
+  <section class="sec sec--orange" id="hogyan" aria-labelledby="hogyan-h">
+    <div class="wrap hogyan">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="198 1661 136 77" class="hogyan__face" aria-hidden="true" focusable="false"><g><g><polygon points="199.481,1737.453 210.152,1737.453 220.548,1737.453 220.548,1726.782 210.152,1726.782 210.152,1672.527 220.685,1672.527 220.685,1661.856 210.152,1661.856 199.619,1661.856 199.481,1661.856 199.481,1726.782" fill="#8394bf" /><polygon points="332.696,1661.856 322.025,1661.856 311.629,1661.856 311.629,1672.527 322.025,1672.527 322.025,1726.783 311.492,1726.783 311.492,1737.453 322.025,1737.453 332.558,1737.453 332.696,1737.453 332.696,1672.527" fill="#8394bf" /></g><g><g><polygon points="247.396,1668.974 241.059,1668.974 224.806,1695.804 224.599,1696.146 233.334,1696.146 244.227,1678.12 255.121,1696.146 263.857,1696.146 247.462,1669.083" fill="#8394bf" class="fade" /><polygon points="291.117,1668.974 284.781,1668.974 268.527,1695.804 268.32,1696.146 277.056,1696.146 287.949,1678.12 298.843,1696.146 307.578,1696.146 291.183,1669.083" fill="#8394bf" class="fade" /></g><g><rect x="251.677" y="1726.142" width="28.464" height="9.222" fill="#8394bf" class="fade" /><rect x="280.141" y="1716.919" width="15.943" height="9.223" fill="#8394bf" class="fade" /><rect x="236.093" y="1716.919" width="15.943" height="9.223" fill="#8394bf" class="fade" /></g></g></g></svg>
+      <h2 class="h h--stack" id="hogyan-h"><span class="h__big">HOGYAN</span> dolgozunk</h2>
+      <p class="hogyan__claim">A rendszered együtt fejlődik<br> a vállalkozásoddal.</p>
+      <dl class="steps">
+        <div><dt>FELTÉRKÉPEZÉS</dt><dd>megismerjük és megértjük a működéseteket<br>közösen átgondoljuk a munkafolyamatokat<br>feltérképezzük a kritikus pontokat</dd></div>
+        <div><dt>TERVEZÉS</dt><dd>megtervezzük a rendszert</dd></div>
+        <div><dt>FEJLESZTÉS</dt><dd>kivitelezzük<br>a használat során finomhangoljuk</dd></div>
+        <div><dt>TÁMOGATÁS</dt><dd>támogatást nyújtunk</dd></div>
+      </dl>
+      <img class="hogyan__chev" src="img/chev-left-green.svg" alt="" width="147" height="70">
+    </div>
+  </section>
+  <section class="sec sec--blue sec--extra" aria-label="Tanácsadás és oktatás">
+    <div class="wrap hogyan">
+      <dl class="steps">
+        <div><dt>TANÁCSADÁS</dt><dd>konzultációt akkor is vállalunk, ha a megvalósítást nem velünk képzelitek el</dd></div>
+        <div><dt>OKTATÁS</dt><dd>környezet- és eszközhasználat</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- KIK -->
+  <section class="sec sec--green" id="kik" aria-labelledby="kik-h">
+    <div class="wrap kik">
+      <h2 class="h" id="kik-h"><span class="h__big">KIK</span>nek ajánljuk magunkat</h2>
+      <p class="kik__lead">Olyan kisvállalkozásoknak és egyéni vállalkozóknak, akik…</p>
+      <ul class="sq">
+        <li>szeretnék, hogy a működésük átláthatóbb legyen</li>
+        <li>szeretnék a hatékonyságukat növelni, a hibázási lehetőségeket pedig csökkenteni</li>
+        <li>speciális igényeik miatt nem találnak megfelelő dobozos szoftvert</li>
+        <li>olyan digitális megoldást keresnek, ami a saját működésükhöz igazodik</li>
+        <li>több ember vagy eszköz munkáját szeretnék összehangolni</li>
+      </ul>
+      <img class="kik__chev" src="img/chev-down-blue.svg" alt="" width="70" height="147">
+    </div>
+  </section>
+
+  <div class="checker">
+    <img src="img/checker.svg" alt="" width="1439" height="180">
+    <p class="checker__t">...szívesen rábíznák magukat náluk tapasztaltabbakra.</p>
+  </div>
+
+  <!-- MIÉRT -->
+  <section class="sec sec--orange" id="miert" aria-labelledby="miert-h">
+    <div class="wrap miert">
+      <h2 class="h2" id="miert-h">Miért pont mi?</h2>
+      <ul class="sq">
+        <li>meghallgatunk</li>
+        <li>végigvezetünk a folyamaton, érthetően, a te nyelveden</li>
+        <li>az üzleti gondolkodásmódot összekapcsoljuk digitális eszközökkel</li>
+      </ul>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="198 1661 136 77" class="miert__face" aria-hidden="true" focusable="false"><g><g><polygon points="199.481,1737.453 210.152,1737.453 220.548,1737.453 220.548,1726.782 210.152,1726.782 210.152,1672.527 220.685,1672.527 220.685,1661.856 210.152,1661.856 199.619,1661.856 199.481,1661.856 199.481,1726.782" fill="#9cc66c" /><polygon points="332.696,1661.856 322.025,1661.856 311.629,1661.856 311.629,1672.527 322.025,1672.527 322.025,1726.783 311.492,1726.783 311.492,1737.453 322.025,1737.453 332.558,1737.453 332.696,1737.453 332.696,1672.527" fill="#9cc66c" /></g><g><g><polygon class="eye-l" points="247.396,1668.974 241.059,1668.974 224.806,1695.804 224.599,1696.146 233.334,1696.146 244.227,1678.12 255.121,1696.146 263.857,1696.146 247.462,1669.083" fill="#9cc66c" /><polygon points="291.117,1668.974 284.781,1668.974 268.527,1695.804 268.32,1696.146 277.056,1696.146 287.949,1678.12 298.843,1696.146 307.578,1696.146 291.183,1669.083" fill="#9cc66c" /></g><g><rect x="251.677" y="1726.142" width="28.464" height="9.222" fill="#9cc66c" /><rect x="280.141" y="1716.919" width="15.943" height="9.223" fill="#9cc66c" /><rect x="236.093" y="1716.919" width="15.943" height="9.223" fill="#9cc66c" /></g></g></g></svg>
+      <p class="miert__about">A Klappol mögött ketten állunk, és közel tíz éve segítünk kisvállalkozásoknak olyan<br class="br-d"> digitális megoldásokat kialakítani, amelyek a mindennapi működésüket támogatják.</p>
+    </div>
+  </section>
+
+  <!-- REFERENCIÁK -->
+  <section class="sec sec--blue reviews" id="velemenyek" aria-labelledby="rev-h">
+    <div class="wrap">
+      <h2 class="h2 h2--center" id="rev-h">AKIKKEL MÁR KLAPPOLTUNK</h2>
+      <div class="carousel" aria-roledescription="carousel">
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Előző vélemény"><img src="img/arrow-left.svg" alt="" width="38" height="54"></button>
+        <div class="carousel__track">
+          <figure class="review">
+            <blockquote><p>„A Klappollal nagyszerű volt együtt dolgozni: hatékonyan kommunikáltak, határidő előtt végeztek, az általuk fejlesztett eszköz pedig azóta is megbízhatóan működik. Emberileg is kiváló csapat, rugalmasak és kedvesek, és végig érezni lehetett, hogy fontos nekik a projektünk sikere.”</p></blockquote>
+            <figcaption>Gábor</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>„Profi volt Adriennékkel együtt dolgozni: a feladatokat körültekintően, precízen, határidőre oldották meg. Célzott szakértelemmel addig kérdeztek, amíg az adott problémát teljes egészében feltérképezték, ezután nagyon gyorsan tudtak ésszerű, minél egyszerűbben, gyorsabban kivitelezhető megoldásokat javasolni és meg is valósítani.”</p></blockquote>
+            <figcaption>Hédi</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>„Több mint 5 éve dolgozom Adriennel és Ritával, és mindig azonnal számíthatok gyors, alapos munkájukra. Minden új feladatot kedvesen és nyitottan közelítenek meg, a problémát minden irányból körüljárják, és precíz megoldásokat javasolnak. A lehetőségekhez mérten mindig profi segítséget nyújtanak, ezzel megkönnyítik a munkámat. Szakmailag megbízhatóak, emberileg pedig igazán jó velük dolgozni: a meetingek mindig jó hangulatban telnek. Szívből ajánlom őket!”</p></blockquote>
+            <figcaption>Lilla</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>„Élmény volt a közös munka és az együtt gondolkozás.<br> Figyelnek, meg akarnak érteni, úgy és annyira, hogy eközben ügyfélként mi magunk is jobban megértjük a saját működésünket. Elmélyülnek, átgondolnak, belehelyezkednek, tesztelnek, kérdeznek, csiszolnak.”</p></blockquote>
+            <figcaption>Rozi</figcaption>
+          </figure>
+        </div>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Következő vélemény"><img src="img/arrow-right.svg" alt="" width="38" height="54"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="kontakt">
+  <div class="wrap footer__inner">
+    <span class="footer__at" aria-hidden="true"></span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="572 3640 295 54" class="footer__logo" role="img" aria-label="klappol" focusable="false"><g><path d="M801.441 3646.897 C791.575 3646.897 783.783 3654.832 783.783 3664.697 C783.783 3674.562 791.647 3682.354 801.441 3682.354 C811.233 3682.354 819.098 3674.562 819.098 3664.697 C819.098 3654.832 811.306 3646.897 801.441 3646.897 Z M801.441 3677.064 C794.364 3677.064 789.501 3671.488 789.501 3664.626 C789.501 3657.835 794.364 3652.187 801.441 3652.187 C808.517 3652.187 813.379 3657.835 813.379 3664.626 C813.379 3671.488 808.517 3677.064 801.441 3677.064 Z" fill="#7f94c3" /><path d="M672.761 3651.529 C669.634 3648.649 665.458 3646.897 660.823 3646.897 C650.956 3646.897 643.164 3654.832 643.164 3664.697 C643.164 3674.562 651.029 3682.354 660.823 3682.354 C665.438 3682.354 669.624 3680.623 672.761 3677.76 L672.761 3682.354 L678.48 3682.354 L678.48 3646.897 L672.761 3646.897 Z M660.823 3677.064 C653.746 3677.064 648.884 3671.488 648.884 3664.626 C648.884 3657.835 653.746 3652.187 660.823 3652.187 C667.899 3652.187 672.761 3657.835 672.761 3664.626 C672.761 3671.488 667.899 3677.064 660.823 3677.064 Z" fill="#7f94c3" /><polygon points="838.741,3675.706 838.741,3646.629 838.741,3640.91 833.022,3640.91 827.451,3640.91 827.451,3646.629 833.022,3646.629 833.022,3675.706 827.451,3675.706 827.451,3681.425 833.022,3681.425 838.741,3681.425 843.9,3681.425 843.9,3675.706" fill="#9cc66c" /><path d="M711.291 3646.897 C706.656 3646.897 702.479 3648.649 699.353 3651.529 L699.353 3646.897 L699.279 3646.897 L693.634 3646.897 L687.989 3646.897 L687.989 3652.616 L693.634 3652.616 L693.634 3692.566 L699.353 3692.566 L699.353 3677.76 C702.49 3680.623 706.676 3682.354 711.291 3682.354 C721.085 3682.354 728.949 3674.562 728.949 3664.697 C728.949 3654.832 721.157 3646.897 711.291 3646.897 Z M711.291 3677.064 C704.215 3677.064 699.353 3671.488 699.353 3664.626 C699.353 3657.835 704.215 3652.187 711.291 3652.187 C718.368 3652.187 723.23 3657.835 723.23 3664.626 C723.23 3671.488 718.368 3677.064 711.291 3677.064 Z" fill="#9cc66c" /><polygon points="630.527,3640.91 630.453,3640.91 624.808,3640.91 619.163,3640.91 619.163,3646.629 624.808,3646.629 624.808,3675.706 619.236,3675.706 619.236,3681.425 624.808,3681.425 630.527,3681.425 635.686,3681.425 635.686,3675.706 630.527,3675.706" fill="#f24f26" /><path d="M758.639 3646.897 C754.005 3646.897 749.828 3648.649 746.701 3651.529 L746.701 3646.897 L746.628 3646.897 L740.982 3646.897 L735.337 3646.897 L735.337 3652.616 L740.982 3652.616 L740.982 3692.566 L746.701 3692.566 L746.701 3677.76 C749.839 3680.623 754.024 3682.354 758.639 3682.354 C768.433 3682.354 776.297 3674.562 776.297 3664.697 C776.297 3654.832 768.506 3646.897 758.639 3646.897 Z M758.639 3677.064 C751.564 3677.064 746.701 3671.488 746.701 3664.626 C746.701 3657.835 751.564 3652.187 758.639 3652.187 C765.717 3652.187 770.579 3657.835 770.579 3664.626 C770.579 3671.488 765.717 3677.064 758.639 3677.064 Z" fill="#f24f26" /><polyline points="584.396,3675.706 584.396,3640.91 584.322,3640.91 578.677,3640.91 573.032,3640.91 573.032,3646.629 578.677,3646.629 578.677,3675.706 573.106,3675.706 573.106,3681.425 578.677,3681.425 584.396,3681.425" fill="#9cc66c" /><polygon points="588.49,3658.809 588.49,3663.604 608.796,3675.905 609.055,3676.062 609.055,3669.451 595.412,3661.206 609.055,3652.961 609.055,3646.35 588.572,3658.759" fill="#9cc66c" /><rect x="849.875" y="3675.707" width="16.449" height="5.718" fill="#f24f26" class="cur" /></g></svg>
+    <h2 class="footer__h">Beszélgessünk!</h2>
+    <p>Az első konzultáció ingyenes, hogy megnézzük, klappolunk-e.</p>
+    <a class="footer__mail" href="mailto:hello@klappol.com">hello@klappol.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="main.js" defer></script>
 </body>
 </html>
