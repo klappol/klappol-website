@@ -143,6 +143,7 @@ a { color: inherit; }
 .hogyan #hogyan-h { margin-left: 43%; padding-top: 10px; }
 .hogyan__claim { position: absolute; right: 4.5%; top: 50px; font-size: 24px; text-align: right; color: var(--black); line-height: 1.33; }
 .steps { margin-top: 54px; }
+#hogyan .steps { position: relative; top: 24px; } /* shifted down without making the orange section taller */
 .steps > div { display: grid; grid-template-columns: 42.4% 1fr; column-gap: 11px; align-items: start; margin-bottom: 30px; }
 .steps dt { text-align: right; font-weight: 700; color: var(--white); grid-column: 1; line-height: 1.58; }
 .steps dd { font-weight: 700; color: var(--black); line-height: 1.58; }
@@ -201,9 +202,9 @@ a { color: inherit; }
 .footer__logo { width: 295px; margin: 0 auto 30px; }
 .footer__at { position: absolute; left: 4.2%; top: 100px; width: 88px; height: 101px; }
 .footer__h { font-size: 18px; font-weight: 700; }
-.footer p { margin-top: 18px; }
+.footer p { margin-top: 34px; }
 .footer__mail {
-  display: inline-block; margin-top: 34px; font-size: 27px; font-weight: 700; color: var(--blue);
+  display: inline-block; margin-top: 26px; font-size: 27px; font-weight: 700; color: var(--blue);
   text-decoration: none; border-bottom: 3px solid var(--orange); padding-bottom: 2px;
 }
 .footer__mail:hover { color: var(--white); }

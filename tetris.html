@@ -16,7 +16,7 @@ html,body{margin:0;background:#070707}svg{display:block;width:100%;height:auto}
 svg.i{display:block;fill:currentColor}
 .wm{--wg:var(--green);--wo:var(--orange);--wb:var(--blue)}
 .tape{display:inline-block;position:relative;font-weight:700;color:#000;background:var(--t,#fff)}
-.tape.z{padding-inline:calc(var(--zd,12px) + 12px)}
+.tape.z{padding-inline:20px;transform:rotate(var(--tilt,0deg))} /* tilted like the header ribbons */
 #floppy{cursor:pointer;outline:0;transform-box:fill-box;transform-origin:50% 50%}
 #floppy:hover,#floppy:focus-visible{animation:shake .5s ease-in-out infinite}
 @keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-3px,1px) rotate(-6deg)}30%{transform:translate(3px,-1px) rotate(5deg)}45%{transform:translate(-2px,1px) rotate(-4deg)}60%{transform:translate(2px,0) rotate(3deg)}75%{transform:translate(-1px,0) rotate(-2deg)}90%{transform:translate(1px,0) rotate(1deg)}}
@@ -85,7 +85,7 @@ body.gm-lock{overflow:hidden}
       <canvas id="gmCv" role="img" aria-label="Tetris játéktér"></canvas>
       <div class="gm-ov" id="gmStart">
         <h1 class="gm-logo"><img src="img/tetris-logo2.png" alt="Tetris" width="1480" height="400"></h1>
-        <button type="button" class="tape z gbtn" id="gmGo" style="--t:var(--green)">START</button>
+        <button type="button" class="tape z gbtn" id="gmGo" style="--t:var(--green);--tilt:-1.4deg">START</button>
       </div>
       <div class="gm-ov" id="gmPause" hidden>
         <p class="gm-big">szünet<span class="cur">_</span></p>
@@ -95,7 +95,7 @@ body.gm-lock{overflow:hidden}
         <svg class="i fc" aria-hidden="true"><use href="#face"/></svg>
         <h2 class="gm-logo gm-logo--over"><img src="img/game_over.svg" alt="Game over" width="1080" height="880"></h2>
         <p id="gmFinalBest"></p>
-        <button type="button" class="tape z gbtn" id="gmAgain" style="--t:var(--blue)">ÚJRA</button>
+        <button type="button" class="tape z gbtn" id="gmAgain" style="--t:var(--blue);--tilt:2.5deg">ÚJRA</button>
       </div>
     </div>
     <div class="gm-side">
@@ -124,12 +124,11 @@ body.gm-lock{overflow:hidden}
 </dialog>
 <script>
 (function(){
-/* serrated tape edges (same sawtooth as the artboard's tapes) */
+/* serrated tape edges, same teeth as the header ribbons (index.html): 7 teeth per side,
+   each tooth 1.145x as deep as it is tall, corners on the inner line */
   function zig(el){
     var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
-    var d=parseFloat(getComputedStyle(el).getPropertyValue('--zd'))||12;
-    d=Math.min(d,w/4);
-    var n=Math.max(2,Math.round(h/(d*1.5))),s=h/n,p=[],i;
+    var n=7,s=h/n,d=Math.min(s*1.145,w/4),p=[],i;
     p.push(d+'px 0',(w-d)+'px 0');
     for(i=0;i<n;i++){p.push(w+'px '+(i*s+s/2)+'px',(w-d)+'px '+((i+1)*s)+'px')}
     p.pop();p.push((w-d)+'px '+h+'px',d+'px '+h+'px');
