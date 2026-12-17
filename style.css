@@ -1,4 +1,4 @@
-/* Klappol – v46 */
+/* Klappol – v52 */
 @font-face { font-family: "KHelvetica"; src: url("fonts/helvetica.woff2") format("woff2"), url("fonts/helvetica.otf") format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "KHelvetica"; src: url("fonts/helvetica-bold.woff2") format("woff2"), url("fonts/helvetica-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
@@ -64,9 +64,15 @@ a { color: inherit; }
 .hero__tree { transition: transform .35s cubic-bezier(.2, .8, .3, 1.2); transform-origin: 50% 70%; }
 .hero__tree:hover, .hero__tree:focus-visible { transform: scale(1.22); }
 .hero__tree:hover svg, .hero__tree:focus-visible svg { animation: none; }
-.hero__tree.is-opening { animation: shake .4s linear 2; }
+.hero__tree.is-opening { transform: scale(1.22); } /* phones: a tap makes the same grow-toward-us move as the hover on a laptop, then the card opens */
+.hero__tree.is-opening svg { animation: none; }
 /* the tree softly bumps: a small hop with a gentle squash on landing, then a rest */
-.hero__tree .tl { stroke: var(--white); }
+/* the white "lights" slowly glow (white <-> blue), as on the card */
+.hero__tree .tl { stroke: var(--white); animation: twinkle 2.6s ease-in-out infinite; }
+.tl2 { animation-delay: -.4s !important; } .tl3 { animation-delay: -.8s !important; } .tl4 { animation-delay: -1.2s !important; }
+.tl5 { animation-delay: -1.6s !important; } .tl6 { animation-delay: -2s !important; } .tl7 { animation-delay: -2.4s !important; }
+.tl8 { animation-delay: -.6s !important; } .tl9 { animation-delay: -1.4s !important; } .tl10 { animation-delay: -2.2s !important; }
+@keyframes twinkle { 0%, 100% { stroke: var(--white); } 50% { stroke: var(--blue); } }
 .hero__tree svg { transform-origin: 50% 100%; animation: bump 2.8s ease-in-out infinite; }
 @keyframes bump {
   0%, 46%, 100% { transform: translateY(0) scale(1, 1); }
@@ -248,7 +254,7 @@ a { color: inherit; }
 .footer__h { font-size: 18px; font-weight: 700; }
 .footer p { margin-top: 34px; }
 .footer__mail {
-  display: inline-block; margin-top: 26px; font-size: 27px; font-weight: 700; color: var(--blue);
+  display: inline-block; margin-top: 8px; font-size: 27px; font-weight: 700; color: var(--blue);
   text-decoration: none; border-bottom: 3px solid var(--orange); padding-bottom: 2px;
 }
 .footer__mail:hover { color: var(--white); }
@@ -294,7 +300,7 @@ a { color: inherit; }
 /* ---------- MOBILE ---------- */
 @media (max-width: 820px) {
   body { font-size: 16px; }
-  .hero__inner { flex-direction: column; padding: 24px 20px 70px; }
+  .hero__inner { flex-direction: column; min-height: 0; padding: 24px 20px 160px; } /* not a full screen on mobile: the header ends after its content and the site continues; bottom 160px kept free for the tree + floppy (they sit there absolutely), so nothing can run into them */
   .hero__side { width: auto; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 14px; }
   .nav { margin: 0; order: 1; width: 100%; }
   .nav ul { display: flex; gap: 8px; }
@@ -304,7 +310,7 @@ a { color: inherit; }
   .hero__k-slot, .hero__at-slot { display: none; }
   .hero__disk { display: block; position: absolute; left: 20px; bottom: 12px; margin: 0; width: 56px; } /* bottom-left corner of the header, level with the green bar */
   .hero__tree { position: absolute; left: 28px; bottom: 66px; margin: 0; width: 40px; } /* centred above the floppy (44px tall) with a 10px gap */
-  .hero__main { flex: none; padding: 40px 0 0; margin: auto 0; } /* centred in the spare black space */
+  .hero__main { flex: none; padding: 52px 0 0; margin: 0; } /* tapes start 52px under the menu */
   .hero__tag { font-size: clamp(17px, 4.6vw, 19px); margin-top: 40px; gap: 10px; }
   .hero__tag img { width: 64px; }
   .hero__tag-t > span { display: inline; }
@@ -414,6 +420,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__scroll, .cur, .fade, .ask__cur, .tab:hover, .hero__disk:hover, .hero__tree:hover, .hero__tree svg, .eye-l.is-wink, .kik__a { animation: none; }
+  .hero__scroll, .cur, .fade, .ask__cur, .tab:hover, .hero__disk:hover, .hero__tree:hover, .hero__tree svg, .hero__tree .tl, .eye-l.is-wink, .kik__a { animation: none; }
 }
 
