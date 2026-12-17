@@ -2,16 +2,91 @@
   'use strict';
   var mobile = window.matchMedia('(max-width: 820px)');
 
-  /* ---------- floppy: tetris in a new window ---------- */
-  var disk = document.querySelector('.hero__disk');
-  if (disk) disk.addEventListener('click', function (e) {
-    /* phones/tablets: no popup windows there -> open the game in the same tab (closing it returns to the site) */
-    if (mobile.matches || window.matchMedia('(pointer: coarse)').matches) { e.preventDefault(); location.href = disk.href; return; }
-    var w = Math.min(760, screen.availWidth - 40), h = Math.min(940, screen.availHeight - 60);
-    var win = window.open(disk.href, 'klappol-tetris',
-      'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=' + Math.round((screen.availHeight - h) / 2));
-    if (win) { e.preventDefault(); win.focus(); } /* blocked popup -> normal new tab via target=_blank */
-  });
+  /* ---------- texts ---------- */
+  var T = {
+    subject: 'Új ötlet a klappol weboldalról',
+    sending: 'küldés…',
+    thanks: 'Köszönjük, elmentettük az ötletedet:)',
+    failed: 'Nem sikerült elküldeni, nyomj újra Entert.'
+  };
+
+  /* ---------- floppy -> tetris, tree -> christmas card: each in its own popup window ---------- */
+  function popup(link, name, maxW, maxH) {
+    if (link) link.addEventListener('click', function (e) {
+      /* phones/tablets: no popup windows there -> open in the same tab (closing it returns to the site) */
+      if (mobile.matches || window.matchMedia('(pointer: coarse)').matches) {
+        e.preventDefault();
+        if (link.classList.contains('is-opening')) return;
+        /* let the icon wobble a while before the page opens */
+        link.classList.add('is-opening');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () { link.classList.remove('is-opening'); location.href = link.href; }, reduce ? 0 : 800);
+        return;
+      }
+      var w = Math.min(maxW, screen.availWidth - 40), h = Math.min(maxH, screen.availHeight - 60);
+      var win = window.open(link.href, name,
+        'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=' + Math.round((screen.availHeight - h) / 2));
+      if (win) { e.preventDefault(); win.focus(); } /* blocked popup -> normal new tab via target=_blank */
+    });
+  }
+  popup(document.querySelector('.hero__disk'), 'klappol-tetris', 760, 940);
+  popup(document.querySelector('.hero__tree'), 'klappol-xmas', 720, 960);
+
+  /* ---------- hero tapes: stuck on one after the other (once) ----------
+     top tape left -> right, middle right -> left, bottom left -> right.
+     Each tape group is clipped by a rect that grows across it; the HTML
+     words sitting on a tape are revealed by the same sweep. */
+  (function () {
+    var root = document.documentElement;
+    var svg = document.querySelector('.ribbons__svg');
+    if (!svg || !root.classList.contains('tapes-pre')) return;
+    window.__tapes = true;
+    var W = 956.077;
+    var groups = {};
+    [].forEach.call(svg.querySelectorAll('.tape'), function (g) { groups[g.getAttribute('data-clip')] = g; });
+    var t1 = document.querySelector('.ribbons__t--1'), t2 = document.querySelector('.ribbons__t--2');
+    var tapes = [
+      { id: 'tc1', dir: 1, text: t1 },
+      { id: 'tc2', dir: -1 },
+      { id: 'tc3', dir: 1, text: t2 }
+    ];
+    var DUR = 650, GAP = 120, DELAY = 250;
+    tapes.forEach(function (tp) {
+      tp.rect = svg.querySelector('#' + tp.id + ' rect');
+      tp.rect.setAttribute('width', 0);
+      tp.rect.setAttribute('x', tp.dir > 0 ? 0 : W);
+      groups[tp.id].setAttribute('clip-path', 'url(#' + tp.id + ')');
+      if (tp.text) tp.text.style.clipPath = 'inset(0 100% 0 0)';
+    });
+    root.classList.remove('tapes-pre');
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function textClip(tp, edge) {
+      /* the word's own span, in svg units */
+      var box = svg.getBoundingClientRect(), r = tp.text.getBoundingClientRect();
+      var k = W / box.width, left = (r.left - box.left) * k, width = r.width * k;
+      var shown = Math.max(0, Math.min(1, (edge - left) / width));
+      tp.text.style.clipPath = shown >= 1 ? '' : 'inset(-20% ' + ((1 - shown) * 100) + '% -20% -5%)';
+    }
+    var start = null;
+    function frame(now) {
+      if (start == null) start = now;
+      var done = true;
+      tapes.forEach(function (tp, n) {
+        var t = Math.max(0, Math.min(1, (now - start - DELAY - n * (DUR + GAP)) / DUR));
+        if (t < 1) done = false;
+        var w = W * easeOut(t);
+        tp.rect.setAttribute('width', w);
+        tp.rect.setAttribute('x', tp.dir > 0 ? 0 : W - w);
+        if (tp.text) textClip(tp, w);
+      });
+      if (!done) return requestAnimationFrame(frame);
+      tapes.forEach(function (tp) {
+        groups[tp.id].removeAttribute('clip-path');
+        if (tp.text) tp.text.style.clipPath = '';
+      });
+    }
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------- toast ---------- */
   var toastEl = document.getElementById('toast');
@@ -180,13 +255,13 @@
     sending = true;
     input.blur();
     input.scrollLeft = 0;
-    setState('sent', 'küldés…'); // text goes back to row 2, message in row 3
+    setState('sent', T.sending); // text goes back to row 2, message in row 3
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: '70fc7373-e44d-4a4d-9f7c-8e5fa97d73b4',
-        subject: 'Új ötlet a klappol weboldalról',
+        subject: T.subject,
         from_name: 'klappol weboldal',
         message: msg
       })
@@ -194,11 +269,11 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.success) throw new Error(d.message || 'error');
-        setState('sent', 'Köszönjük, elmentettük az ötletedet:)');
+        setState('sent', T.thanks);
       })
       .catch(function () {
         // keep the text so nothing is lost; Enter tries again
-        setState('idle', 'Nem sikerült elküldeni, nyomj újra Entert.', true);
+        setState('idle', T.failed, true);
         focusEnd();
       })
       .finally(function () { sending = false; });
